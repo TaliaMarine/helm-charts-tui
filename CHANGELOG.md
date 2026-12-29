@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/TaliaMarine/helm-charts-tui/compare/v1.1.0...v1.1.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **helm:** don't swallow real helm search errors as empty results ([b047d48](https://github.com/TaliaMarine/helm-charts-tui/commit/b047d484ec152a81829323148a312bb4e5fbc4b1))
+* **helm:** don't swallow real helm search errors as empty results ([63a30d9](https://github.com/TaliaMarine/helm-charts-tui/commit/63a30d9f787529dd1c519c5d9b59b414caea7962))
+
 ## [1.1.0](https://github.com/TaliaMarine/helm-charts-tui/compare/v1.0.1...v1.1.0) (2026-05-24)
 
 
