@@ -16,10 +16,10 @@ import (
 type Screen int
 
 const (
-	ScreenRepoList     Screen = iota
-	ScreenChartList    Screen = iota
+	ScreenRepoList      Screen = iota
+	ScreenChartList     Screen = iota
 	ScreenChartVersions Screen = iota
-	ScreenChartDetail  Screen = iota
+	ScreenChartDetail   Screen = iota
 )
 
 // Mode identifies the current input mode.
@@ -73,8 +73,8 @@ type Model struct {
 	filterText  string
 
 	// Add repo
-	addRepoName textinput.Model
-	addRepoURL  textinput.Model
+	addRepoName  textinput.Model
+	addRepoURL   textinput.Model
 	addRepoFocus int // 0=name, 1=url
 
 	// Status
@@ -263,15 +263,15 @@ func (m *Model) applyFilter() {
 
 // Accessors for testing.
 
-func (m Model) CurrentScreen() Screen { return m.screen }
-func (m Model) CurrentMode() Mode     { return m.mode }
-func (m Model) IsLoading() bool       { return m.loading }
-func (m Model) Error() error          { return m.err }
-func (m Model) StatusMsg() string     { return m.statusMsg }
-func (m Model) FilterText() string    { return m.filterText }
+func (m Model) CurrentScreen() Screen     { return m.screen }
+func (m Model) CurrentMode() Mode         { return m.mode }
+func (m Model) IsLoading() bool           { return m.loading }
+func (m Model) Error() error              { return m.err }
+func (m Model) StatusMsg() string         { return m.statusMsg }
+func (m Model) FilterText() string        { return m.filterText }
 func (m Model) SelectedRepo() helm.Repo   { return m.selectedRepo }
-func (m Model) SelectedChart() helm.Chart  { return m.selectedChart }
+func (m Model) SelectedChart() helm.Chart { return m.selectedChart }
 func (m Model) Repos() []helm.Repo        { return m.repos }
-func (m Model) Charts() []helm.Chart       { return m.charts }
-func (m Model) Versions() []helm.Chart     { return m.versions }
-func (m Model) Detail() string             { return m.detail }
+func (m Model) Charts() []helm.Chart      { return m.charts }
+func (m Model) Versions() []helm.Chart    { return m.versions }
+func (m Model) Detail() string            { return m.detail }
