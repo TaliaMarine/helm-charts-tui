@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.2](https://github.com/TaliaMarine/helm-charts-tui/compare/v1.1.1...v1.1.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* rename archives.overrides to format_overrides for GoReleaser v2 ([47223d0](https://github.com/TaliaMarine/helm-charts-tui/commit/47223d09732c90ffbe8f84b60b3969b921e75037))
+* rename archives.overrides to format_overrides for GoReleaser v2 ([9930f67](https://github.com/TaliaMarine/helm-charts-tui/commit/9930f67bf7a521214f1d6a6365f742432b36d32f))
+
 ## [1.1.1](https://github.com/TaliaMarine/helm-charts-tui/compare/v1.1.0...v1.1.1) (2026-12-29)
 
 
