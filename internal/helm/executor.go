@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"os/exec"
-	"strings"
 )
 
 // Executor abstracts Helm CLI operations for testability.
@@ -73,12 +72,11 @@ func (e *RealExecutor) RepoUpdateAll(ctx context.Context) error {
 }
 
 func (e *RealExecutor) SearchRepo(ctx context.Context, keyword string) ([]Chart, error) {
+	// helm search repo exits 0 with "[]" when nothing matches (verified against
+	// helm v4); a non-zero exit here is a real failure (e.g. no repositories
+	// configured) and must not be swallowed as an empty result.
 	out, err := runHelm(ctx, "search", "repo", keyword, "--output", "json")
 	if err != nil {
-		// helm search returns error when no results found
-		if strings.Contains(err.Error(), "exit status") {
-			return nil, nil
-		}
 		return nil, fmt.Errorf("running helm search repo: %w", err)
 	}
 	charts, err := ParseChartList(out)
@@ -91,9 +89,6 @@ func (e *RealExecutor) SearchRepo(ctx context.Context, keyword string) ([]Chart,
 func (e *RealExecutor) SearchRepoVersions(ctx context.Context, keyword string) ([]Chart, error) {
 	out, err := runHelm(ctx, "search", "repo", keyword, "--versions", "--output", "json")
 	if err != nil {
-		if strings.Contains(err.Error(), "exit status") {
-			return nil, nil
-		}
 		return nil, fmt.Errorf("running helm search repo --versions: %w", err)
 	}
 	charts, err := ParseChartList(out)
