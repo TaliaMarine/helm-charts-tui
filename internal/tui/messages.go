@@ -38,4 +38,3 @@ type repoUpdateAllDoneMsg struct{}
 
 // clearStatusMsg clears the transient status message.
 type clearStatusMsg struct{}
-
